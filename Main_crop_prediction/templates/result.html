@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Result - Intelligent Soil Analysis</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+    <div class="container mt-5 text-center">
+        <h2>Soil Analysis Result</h2>
+        <div class="card p-4 shadow-sm">
+            <img src="data:image/png;base64,{{ analyzed_image }}" class="img-fluid mx-auto mb-3" style="max-height: 400px; border-radius: 10px;">
+            <div class="alert alert-info"><strong>{{ message }}</strong></div>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

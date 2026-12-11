@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Soil Analysis</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* Custom CSS styles */
+        .header {
+            text-align: center;
+            margin-bottom: 20px; /* Add bottom margin for spacing */
+        }
+        .project-image {
+            width: 400px; /* Adjust the width of the image */
+            display: block; /* Center the image */
+            margin: auto; /* Center the image horizontally */
+            margin-top: 20px; /* Add top margin for spacing */
+            margin-bottom: 20px; /* Add bottom margin for spacing */
+        }
+        .form-container {
+            max-width: 400px; /* Adjust the maximum width of the form container */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Heading section -->
+        <div class="header">
+            <h1 class="text-center mb-4">Intelligent Soil Analysis</h1>
+        </div>
+
+        <!-- Main content: Image and Form -->
+        <div class="row justify-content-center align-items-center">
+            <!-- Image column -->
+            <div class="col-md-6 text-center">
+                <img src="/static/crop.jpg" alt="Project Image" class="project-image">
+            </div>
+
+            <!-- Form column -->
+            <div class="col-md-6">
+                <div class="form-container">
+                    <form method="post" class="card card-body" onsubmit="return validateForm()">
+                        <div class="form-group">
+                            <label for="name">Enter your name:</label>
+                            <input type="text" class="form-control" name="name" id="name" placeholder="Name"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobile_number">Enter your mobile number:</label>
+                            <input type="tel" class="form-control" name="mobile_number" id="mobile_number"
+                                placeholder="Mobile Number" required pattern="[0-9]{10}"
+                                title="Please enter a 10-digit mobile number (numbers only)">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript function to validate the form before submission
+        function validateForm() {
+            var mobileNumber = document.getElementById('mobile_number').value;
+            if (mobileNumber.length !== 10 || isNaN(mobileNumber)) {
+                alert("Please enter a valid 10-digit mobile number.");
+                return false; // Prevent form submission
+            }
+            return true; // Allow form submission
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Intelligent Soil Analysis</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="text-center mb-5">
+            <h1 class="display-4">Intelligent Soil Analysis</h1>
+            <p class="lead">Welcome, <strong>{{ name }}</strong>!</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">Analysis Dashboard</h3>
+                    </div>
+                    <div class="card-body">
+                        {% with messages = get_flashed_messages() %}
+                          {% if messages %}
+                            {% for message in messages %}
+                              <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                  <span aria-hidden="true">&times;</span>
+                                </button>
+                              </div>
+                            {% endfor %}
+                          {% endif %}
+                        {% endwith %}
+
+                        <form action="/analyze_soil" method="post" enctype="multipart/form-data">
+                            <div class="form-group">
+                                <label for="cropSelect"><strong>Select Target Crop:</strong></label>
+                               <select class="form-control" id="cropSelect" name="crop">
+                                <option value="Apple">Apple</option>
+                                <option value="Barley">Barley</option>
+                                <option value="Blueberry">Blueberry</option>
+                                <option value="Broccoli">Broccoli</option>
+                                <option value="Cabbage">Cabbage</option>
+                                <option value="Carrot">Carrot</option>
+                                <option value="Cauliflower">Cauliflower</option>
+                                <option value="Coffee">Coffee</option>
+                                <option value="Corn">Corn</option>
+                                <option value="Cucumber">Cucumber</option>
+                                <option value="Eggplant">Eggplant</option>
+                                <option value="Lettuce">Lettuce</option>
+                                <option value="Orange">Orange</option>
+                                <option value="Pepper">Pepper</option>
+                                <option value="Potato">Potato</option>
+                                <option value="Pumpkin">Pumpkin</option>
+                                <option value="Rice">Rice</option>
+                                <option value="Soybean">Soybean</option>
+                                <option value="Spinach">Spinach</option>
+                                <option value="Strawberry">Strawberry</option>
+                                <option value="Tomato">Tomato</option>
+                                <option value="Wheat">Wheat</option>
+                                <option value="Zucchini">Zucchini</option>
+                            </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="imageUpload"><strong>Upload Soil Image:</strong></label>
+                                <input type="file" class="form-control-file" name="soil_image" id="imageUpload" accept="image/*" required>
+                                <small class="text-muted">For best results, use a clear, well-lit top-down photo of the soil.</small>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-lg btn-block mt-4">Start Analysis</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
